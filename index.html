@@ -3,261 +3,350 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vicar Graphics</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vicar Graphics | Creative Designs & Printing</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#f3f5fb;color:#172554}
-header{background:#101b49;color:white;text-align:center;padding:28px}
-header h1{font-size:30px;letter-spacing:2px}
-header p{margin-top:8px;color:#c5d7ff}
-nav{background:#263b85;padding:15px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-.hero{background:linear-gradient(130deg,#101b49,#4169e1);color:white;text-align:center;padding:65px 20px}
-.hero h2{font-size:30px;margin-bottom:15px}
-section{padding:35px 18px}
-h2{text-align:center;margin-bottom:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.card{background:white;padding:25px 15px;text-align:center;border-radius:12px;box-shadow:0 3px 12px #0001}
-.card h3{margin-bottom:12px}
-.card p{font-size:14px;color:#64748b}
-button{background:#3157d5;color:white;border:0;padding:13px 20px;border-radius:7px;margin-top:15px;cursor:pointer}
-form{background:white;padding:20px;border-radius:12px;max-width:500px;margin:auto}
-input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd3e1;border-radius:6px}
-footer{background:#101b49;color:white;text-align:center;padding:25px}
+:root {
+  --green:#075b36; --red:#bd1835; --gold:#ffc857;
+  --dark:#101b19; --cream:#fff9ed;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#17221e}
+header{
+ background:var(--green);color:white;padding:15px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.hero{
+ min-height:520px;color:white;text-align:center;padding:90px 18px 65px;
+ background:
+ linear-gradient(120deg,rgba(5,38,25,.91),rgba(135,12,39,.78)),
+ url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+.hero h1{font-size:clamp(38px,8vw,72px);margin:12px auto;max-width:850px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;max-width:650px;margin:15px auto 25px;line-height:1.6}
+.btn{
+ display:inline-block;padding:13px 22px;border-radius:30px;
+ background:var(--gold);color:#17221e;text-decoration:none;
+ font-weight:bold;border:0;cursor:pointer;margin:5px;
+}
+.btn.red{background:var(--red);color:white}
+.section{padding:48px 5%;max-width:1400px;margin:auto}
+.section h2{text-align:center;font-size:30px;margin:0 0 10px}
+.sub{text-align:center;color:#68736e;margin:0 auto 28px;max-width:650px;line-height:1.5}
+.promo{
+ background:linear-gradient(110deg,#075b36,#bd1835);
+ color:white;text-align:center;padding:30px 15px;
+}
+.promo h2{margin:0 0 8px}
+.searchbar{max-width:650px;margin:20px auto;display:flex;gap:8px}
+.searchbar input{flex:1;min-width:0;padding:14px;border:1px solid #ddd;border-radius:25px;font-size:15px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 28px}
+.filters button{border:1px solid #ddd;background:white;border-radius:25px;padding:10px 15px;cursor:pointer}
+.filters button.active{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{border:1px solid #e8e8e8;border-radius:15px;overflow:hidden;background:white;box-shadow:0 4px 15px #0000000b}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card-body{padding:15px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{font-size:13px;color:#66716c;line-height:1.5;min-height:38px}
+.card .btn{width:100%;text-align:center;margin:8px 0 0;padding:11px}
+.tag{display:inline-block;background:#e9f5ed;color:#075b36;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.service{padding:23px;border-radius:14px;background:#f4f8f5;border-bottom:4px solid var(--green)}
+.service .emoji{font-size:32px}
+.service h3{margin:10px 0 6px}
+.service p{color:#68736e;font-size:14px;line-height:1.5}
+.dark-section{background:#10241c;color:white}
+.dark-section .sub{color:#d5e1d9}
+.account{max-width:550px;margin:auto;background:white;color:#17221e;padding:25px;border-radius:15px}
+.account input{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #ddd;border-radius:8px}
+.account button{width:100%}
+footer{background:#101b19;color:#e6eee9;padding:35px 5%;text-align:center}
+footer a{color:var(--gold)}
+.whatsapp{
+ position:fixed;bottom:18px;right:18px;background:#25d366;color:white;
+ padding:15px 18px;border-radius:40px;text-decoration:none;
+ font-weight:bold;box-shadow:0 4px 15px #0005;z-index:20;
+}
+.notice{text-align:center;font-size:13px;color:#778078;margin:15px}
+.hidden{display:none}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{padding-top:65px;min-height:460px}
+ .section{padding:38px 4%}
+}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>VICAR GRAPHICS</h1>
-<p>Your Creativity, Our Passion.</p>
+ <div class="logo">VICAR <span>GRAPHICS</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#market">Marketplace</a>
+  <a href="#services">Services</a>
+  <a href="#printing">Printing</a>
+  <a href="#account">My Account</a>
+ </nav>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#market">Marketplace</a>
-<a href="#orders">Orders</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-<h2>Bring Your Ideas to Life!</h2>
-<p>Professional designs, quality printing and creative solutions.</p>
-<button onclick="go('services')">Explore Services</button>
-</div>
-
-<section id="services">
-<h2>Our Services</h2>
-<div class="grid">
-
-<div class="card">
-<h3>🎨 Graphic Design</h3>
-<p>Logos, posters, flyers and birthday cards.</p>
-<button onclick="choose('Graphic Design')">Order Now</button>
-</div>
-
-<div class="card">
-<h3>🖨️ Printing</h3>
-<p>Flyers, banners, business cards and documents.</p>
-<button onclick="choose('Printing')">Order Now</button>
-</div>
-
-<div class="card">
-<h3>✨ Branding</h3>
-<p>Business identity and social media designs.</p>
-<button onclick="choose('Branding')">Order Now</button>
-</div>
-
-</div>
+<section class="hero" id="home">
+ <div style="font-size:42px">🎄 ✨ 🎅 🖌️</div>
+ <p style="color:#ffd66d;font-weight:bold;letter-spacing:3px">THE CHRISTMAS CREATIVE SEASON</p>
+ <h1>Make Your Ideas <span>Beautiful.</span></h1>
+ <p>Welcome to Vicar Graphics — your creative destination for stunning flyers, posters, branding, printing and personalised designs.</p>
+ <a class="btn" href="#market">Explore Designs</a>
+ <a class="btn red" href="https://wa.me/256746572301?text=Hello%20Vicar%20Graphics!%20I%20would%20like%20a%20design." target="_blank">Order on WhatsApp</a>
 </section>
 
-<section id="market">
-<h2>Online Marketplace</h2>
-<div class="card">
-<h3>🛍️ Vicar Marketplace</h3>
-<p>Discover creative products and digital designs.</p>
-<p>Marketplace products coming soon!</p>
+<div class="promo">
+ <h2>🎁 Christmas Special at Vicar Graphics 🎁</h2>
+ <p>Make this festive season colourful with beautiful cards, posters, invitations and business promotions.</p>
 </div>
+
+<section class="section" id="market">
+ <h2>🛍️ Vicar Graphics Marketplace</h2>
+ <p class="sub">Explore our creative collection. Choose a design category and contact us to request your own custom version.</p>
+
+ <div class="searchbar">
+  <input id="search" type="search" placeholder="Search flyers, posters, logos..." oninput="filterProducts()">
+ </div>
+ <div class="filters" id="filters">
+  <button class="active" onclick="setCategory('All',this)">All Designs</button>
+  <button onclick="setCategory('Flyers',this)">Flyers</button>
+  <button onclick="setCategory('Posters',this)">Posters</button>
+  <button onclick="setCategory('Branding',this)">Branding</button>
+  <button onclick="setCategory('Cards',this)">Cards</button>
+  <button onclick="setCategory('Business',this)">Business</button>
+  <button onclick="setCategory('Social Media',this)">Social Media</button>
+  <button onclick="setCategory('Printing',this)">Printing</button>
+ </div>
+ <div class="grid" id="productGrid"></div>
+ <p class="notice" id="empty" style="display:none">No matching designs found. Try another search.</p>
 </section>
 
-<section id="orders">
-<h2>Place Your Order</h2>
-<form onsubmit="sendOrder(event)">
-<input id="name" placeholder="Your full name" required>
-<input id="phone" placeholder="Your phone number" required>
-
-<select id="service" required>
-<option value="">Choose a service</option>
-<option>Graphic Design</option>
-<option>Printing</option>
-<option>Branding</option>
-</select>
-
-<textarea id="details" placeholder="Describe your order" required></textarea>
-
-<button type="submit">Send Order on WhatsApp</button>
-</form>
+<section class="section" style="background:#fff9ed;max-width:none" id="services">
+ <h2>🎨 Our Graphic Design Services</h2>
+ <p class="sub">Creative solutions for individuals, businesses, churches, schools and organisations.</p>
+ <div class="service-grid">
+  <div class="service"><div class="emoji">📣</div><h3>Advertising Flyers</h3><p>Product adverts, business promotions, sale announcements, restaurant flyers and event promotions.</p></div>
+  <div class="service"><div class="emoji">🖼️</div><h3>Posters & Banners</h3><p>Church posters, concert posters, motivational posters, school posters, campaign and event banners.</p></div>
+  <div class="service"><div class="emoji">💎</div><h3>Logo Design</h3><p>Modern business logos, luxury logos, 3D concepts, brand symbols and company identity.</p></div>
+  <div class="service"><div class="emoji">💼</div><h3>Business Branding</h3><p>Business cards, letterheads, receipts, company profiles, stamps and branded stationery.</p></div>
+  <div class="service"><div class="emoji">💌</div><h3>Invitations & Cards</h3><p>Wedding invitations, birthday cards, graduation cards, Christmas cards and appreciation cards.</p></div>
+  <div class="service"><div class="emoji">📱</div><h3>Social Media Graphics</h3><p>WhatsApp adverts, Facebook posts, Instagram designs, YouTube thumbnails and profile graphics.</p></div>
+  <div class="service"><div class="emoji">📚</div><h3>Publication Design</h3><p>Brochures, menus, catalogues, magazines, programmes, certificates and book covers.</p></div>
+  <div class="service"><div class="emoji">🎨</div><h3>Custom Artwork</h3><p>Photo enhancements, digital illustrations, church graphics, personalised designs and more.</p></div>
+ </div>
 </section>
 
-<section id="contact">
-<h2>Contact Us</h2>
-<div class="card">
-<p>Let's bring your ideas to life!</p>
-<button onclick="contact()">Chat With Us</button>
-</div>
+<section class="section" id="printing">
+ <h2>🖨️ Printing & Branded Products</h2>
+ <p class="sub">Bring your designs to life with printed materials and personalised products.</p>
+ <div class="grid" id="printGrid"></div>
+</section>
+
+<section class="section dark-section" id="account">
+ <h2>👤 Your Vicar Graphics Account</h2>
+ <p class="sub">Create an account or sign in to access your customer profile.</p>
+ <div class="account">
+  <h3>Create a customer account</h3>
+  <form id="registerForm">
+   <label>Full name</label><input id="fullName" required placeholder="Your full name">
+   <label>Phone number</label><input id="phone" required placeholder="+256746572301">
+   <label>Email address</label><input id="regEmail" type="email" required placeholder="you@example.com">
+   <label>Password</label><input id="regPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+   <button class="btn red" type="submit">Create Account</button>
+  </form>
+  <hr style="margin:25px 0">
+  <h3>Already have an account?</h3>
+  <form id="loginForm">
+   <label>Email address</label><input id="loginEmail" type="email" required placeholder="Your email">
+   <label>Password</label><input id="loginPassword" type="password" required placeholder="Your password">
+   <button class="btn" type="submit">Sign In</button>
+  </form>
+  <button class="btn" id="logoutBtn" style="display:none" onclick="logoutUser()">Sign Out</button>
+  <p id="accountMessage" style="font-size:13px;color:#075b36"></p>
+ </div>
+ <p class="notice" style="color:#d5e1d9">Your account uses Firebase authentication. Use your own email and password, and keep your password private.</p>
 </section>
 
 <footer>
-<h3>VICAR GRAPHICS</h3>
-<p>Your Creativity, Our Passion.</p>
-<p>© 2026 Vicar Graphics</p>
+ <h2>VICAR GRAPHICS</h2>
+ <p>Your Creativity, Our Passion.</p>
+ <p>Graphic Design • Printing • Branding • Creative Marketplace</p>
+ <p>WhatsApp: <a href="https://wa.me/256746572301">+256 746 572 301</a></p>
+ <p>Email: Contact us through WhatsApp for enquiries.</p>
+ <p>© 2026 Vicar Graphics. All rights reserved.</p>
 </footer>
 
+<a class="whatsapp" href="https://wa.me/256746572301?text=Hello%20Vicar%20Graphics!%20I%20need%20your%20services." target="_blank">☘ Chat with us</a>
+
 <script>
-const BUSINESS_NUMBER = "256700000000";
+const whatsapp = "256746572301";
 
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
+const products = [
+["Christmas Business Flyer","Flyers","Christmas promotions and festive business adverts.","photo-1543589077-47d81606c1bf"],
+["Restaurant Promotion Flyer","Flyers","Food adverts, menus and restaurant promotions.","photo-1513104890138-7c749659a591"],
+["Church Event Flyer","Flyers","Worship nights, conferences and church programmes.","photo-1504052434569-70ad5836ab65"],
+["Birthday Celebration Flyer","Flyers","Birthday parties and celebration announcements.","photo-1530103862676-de8c9debad1d"],
+["Music Event Flyer","Flyers","Concerts, music launches and entertainment events.","photo-1493225457124-a3eb161ffa5f"],
+["Business Sale Flyer","Flyers","Discounts, special offers and product advertisements.","photo-1556742049-0cfed4f6a45d"],
+["Fashion Promotion Flyer","Flyers","Fashion stores, boutiques and clothing adverts.","photo-1483985988355-763728e1935b"],
+["School Admissions Flyer","Flyers","School admissions, registration and education promotions.","photo-1509062522246-3755977927d7"],
+
+["Luxury Business Poster","Posters","Elegant corporate and luxury brand posters.","photo-1497366754035-f200968a6e72"],
+["Motivational Poster","Posters","Inspirational quotes and positive messages.","photo-1499750310107-5fef28a66643"],
+["Christmas Celebration Poster","Posters","Festive greeting and Christmas event posters.","photo-1512389142860-9c449e58a543"],
+["Church Conference Poster","Posters","Christian conferences, prayer events and worship posters.","photo-1507692049790-de58290a4334"],
+["School Success Poster","Posters","Education, achievements and school announcements.","photo-1503676260728-1c00da094a0b"],
+["Music Concert Poster","Posters","Music shows, performances and entertainment posters.","photo-1516280440614-37939bbacd81"],
+
+["Modern Company Logo","Branding","Professional logos for new and established businesses.","photo-1626785774573-4b799315345d"],
+["Luxury 3D Logo Concept","Branding","Premium logo concepts and modern brand identities.","photo-1634942536790-253b4f3b6f5c"],
+["Business Card Design","Business","Professional business cards for individuals and companies.","photo-1589330694653-ded6df03f754"],
+["Letterhead Design","Business","Company letterheads and professional stationery.","photo-1455390582262-044cdead277a"],
+["Company Profile Design","Business","Present your organisation with a polished profile.","photo-1454165804606-c3d57bc86b40"],
+["Receipt & Invoice Design","Business","Custom business receipts and invoice layouts.","photo-1554224155-6726b3ff858f"],
+
+["Birthday Invitation Card","Cards","Personalised birthday invitations and greeting cards.","photo-1513151233558-d860c5398176"],
+["Wedding Invitation Card","Cards","Beautiful wedding and engagement invitations.","photo-1519741497674-611481863552"],
+["Graduation Card","Cards","Graduation congratulations and achievement cards.","photo-1523050854058-8df90110c9f1"],
+["Christmas Greeting Card","Cards","Festive greetings for family, friends and customers.","photo-1512389142860-9c449e58a543"],
+["Thank You Card","Cards","Appreciation cards for customers and special people.","photo-1513475382585-d06e58bcb0e0"],
+
+["Instagram Post Design","Social Media","Eye-catching Instagram promotional graphics.","photo-1611162616475-46b635cb6868"],
+["WhatsApp Business Advert","Social Media","Promotional graphics for WhatsApp status and groups.","photo-1611605698335-8b1569810432"],
+["Facebook Cover Design","Social Media","Professional social media covers and banners.","photo-1611162616305-c69b3fa7fbe0"],
+["YouTube Thumbnail","Social Media","Bold video thumbnails that attract attention.","photo-1611162617474-5b21e879e113"],
+
+["Custom T-Shirt Printing","Printing","Branded shirts for events, teams and businesses.","photo-1521572163474-6864f9cf17ab"],
+["Branded Coffee Mug","Printing","Personalised mugs and promotional gifts.","photo-1514228742587-6b1558fcca3d"],
+["Custom Stickers","Printing","Product labels, packaging stickers and custom decals.","photo-1602523961358-f9f03dd557db"],
+["Roll-up Banner","Printing","Promotional banners for shops, offices and events.","photo-1504270997636-07ddfbd48945"],
+["Brochure Printing","Printing","Informative brochures and business catalogues.","photo-1544816155-12df9643f363"],
+["Calendar Design","Printing","Custom calendars for offices and personal gifts.","photo-1506784983877-45594efa4cbe"],
+["Branded Notebook","Printing","Personalised notebooks and stationery.","photo-1531346878377-a5be20888e57"],
+["Large Format Poster","Printing","Large posters for events, promotions and displays.","photo-1500530855697-b586d89ba3ee"]
+];
+
+let activeCategory = "All";
+
+function imageUrl(id){
+ return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=80";
 }
 
-function choose(service){
-document.getElementById("service").value=service;
-go("orders");
+function card(item){
+ const [name,category,description,image] = item;
+ const message = encodeURIComponent("Hello Vicar Graphics! I am interested in: "+name+". Please share details and prices.");
+ return `<article class="card" data-category="${category}" data-name="${name.toLowerCase()}">
+ <img src="${imageUrl(image)}" alt="${name}" loading="lazy">
+ <div class="card-body">
+ <span class="tag">${category}</span>
+ <h3>${name}</h3><p>${description}</p>
+ <a class="btn red" href="https://wa.me/${whatsapp}?text=${message}" target="_blank">Enquire / Order</a>
+ </div></article>`;
 }
 
-function sendOrder(e){
-e.preventDefault();
-
-let message =
-"New Vicar Graphics Order%0A"+
-"Name: "+encodeURIComponent(document.getElementById("name").value)+"%0A"+
-"Phone: "+encodeURIComponent(document.getElementById("phone").value)+"%0A"+
-"Service: "+encodeURIComponent(document.getElementById("service").value)+"%0A"+
-"Details: "+encodeURIComponent(document.getElementById("details").value);
-
-window.open("https://wa.me/"+BUSINESS_NUMBER+"?text="+message,"_blank");
+function renderProducts(){
+ document.getElementById("productGrid").innerHTML = products.map(card).join("");
+ const printItems = products.filter(p=>p[1]==="Printing");
+ document.getElementById("printGrid").innerHTML = printItems.map(card).join("");
+ filterProducts();
 }
 
-function contact(){
-window.open("https://wa.me/"+BUSINESS_NUMBER,"_blank");
+function setCategory(category,button){
+ activeCategory=category;
+ document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ filterProducts();
 }
+
+function filterProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ let visible=0;
+ document.querySelectorAll("#productGrid .card").forEach(c=>{
+  const matchesCategory=activeCategory==="All"||c.dataset.category===activeCategory;
+  const matchesText=c.dataset.name.includes(query)||c.textContent.toLowerCase().includes(query);
+  c.style.display=matchesCategory&&matchesText?"":"none";
+  if(matchesCategory&&matchesText)visible++;
+ });
+ document.getElementById("empty").style.display=visible?"none":"block";
+}
+
+renderProducts();
 </script>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+ getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+ signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+ getFirestore, doc, setDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+const firebaseConfig = {
+ apiKey: "AIzaSyB6urJuYfAiUIf2Deme6qM5so8XmwImGWQ",
+ authDomain: "vicar-graphics.firebaseapp.com",
+ projectId: "vicar-graphics",
+ storageBucket: "vicar-graphics.firebasestorage.app",
+ messagingSenderId: "474912779366",
+ appId: "1:474912779366:web:4d1487b733a78bf9b5d1a7"
+};
 
-  import {
-    getFirestore,
-    doc,
-    setDoc
-  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const message=document.getElementById("accountMessage");
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyB6urJuYfAiUIf2Deme6qM5so8XmwImGWQ",
-    authDomain: "vicar-graphics.firebaseapp.com",
-    projectId: "vicar-graphics",
-    storageBucket: "vicar-graphics.firebasestorage.app",
-    messagingSenderId: "474912779366",
-    appId: "1:474912779366:web:4d1487b733a78bf9b5d1a7"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  window.registerCustomer = async function(name, phone, email, password) {
-    try {
-      const result = await createUserWithEmailAndPassword(
-        auth, email, password
-      );
-
-      await setDoc(doc(db, "customers", result.user.uid), {
-        name: name,
-        phone: phone,
-        email: email,
-        createdAt: new Date()
-      });
-
-      alert("Welcome to Vicar Graphics, " + name + "!");
-      return true;
-    } catch (error) {
-      alert(error.message);
-      return false;
-    }
-  };
-
-  window.loginCustomer = async function(email, password) {
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      alert("Login successful!");
-      return true;
-    } catch (error) {
-      alert(error.message);
-      return false;
-    }
-  };
-
-  window.logoutCustomer = async function() {
-    await signOut(auth);
-    alert("You have logged out.");
-  };
-
-  console.log("Vicar Graphics Firebase connected!");
-</script>
-
-<section style="background:#eef4ff;padding:25px;border-radius:15px;margin:20px auto;max-width:450px;font-family:Arial;">
-  <h2 style="color:#123b85;text-align:center;">VICAR GRAPHICS</h2>
-  <h3>Create Your Account</h3>
-
-  <form id="registerForm">
-    <input id="customerName" placeholder="Full name" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
-    <input id="customerPhone" placeholder="Phone number" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
-    <input id="customerEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
-    <input id="customerPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
-    <button type="submit" style="width:100%;padding:14px;background:#1455b9;color:white;border:0;border-radius:8px;">Create Account</button>
-  </form>
-
-  <hr>
-  <h3>Already have an account?</h3>
-  <form id="loginForm">
-    <input id="loginEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
-    <input id="loginPassword" type="password" placeholder="Password" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
-    <button type="submit" style="width:100%;padding:14px;background:#123b85;color:white;border:0;border-radius:8px;">Login</button>
-  </form>
-
-  <button onclick="logoutCustomer()" style="margin-top:12px;padding:10px;">Logout</button>
-</section>
-
-<script>
-document.getElementById("registerForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  await window.registerCustomer(
-    document.getElementById("customerName").value,
-    document.getElementById("customerPhone").value,
-    document.getElementById("customerEmail").value,
-    document.getElementById("customerPassword").value
-  );
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ message.textContent="Creating your account...";
+ try{
+  const name=document.getElementById("fullName").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const password=document.getElementById("regPassword").value;
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"customers",result.user.uid),{
+   name,phone,email,createdAt:serverTimestamp()
+  });
+  message.textContent="Account created successfully. Welcome to Vicar Graphics!";
+ }catch(error){message.textContent=error.message;}
 });
 
-document.getElementById("loginForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  await window.loginCustomer(
-    document.getElementById("loginEmail").value,
-    document.getElementById("loginPassword").value
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ message.textContent="Signing in...";
+ try{
+  await signInWithEmailAndPassword(
+   auth,
+   document.getElementById("loginEmail").value.trim(),
+   document.getElementById("loginPassword").value
   );
+  message.textContent="You are signed in!";
+ }catch(error){message.textContent=error.message;}
+});
+
+window.logoutUser=async()=>{
+ try{await signOut(auth);message.textContent="You have signed out.";}
+ catch(error){message.textContent=error.message;}
+};
+
+onAuthStateChanged(auth,user=>{
+ document.getElementById("logoutBtn").style.display=user?"block":"none";
+ if(user)message.textContent="Signed in as "+user.email;
 });
 </script>
-https://wa.me/256746572301?text=Hello%20Vicar%20Graphics,%20I%20need%20your%20services
+
 </body>
 </html>
